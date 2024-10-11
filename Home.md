@@ -15,6 +15,7 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Location Popup](#location-popup)
   - [Login Component](#login-component)
   - [Map.js](#mapjs)
+  - [Rankings.js](#rankingsjs)
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
 - [API Reference](#api-reference)
@@ -90,7 +91,7 @@ Bar Jumper is built as a modular structure with the following main components:
 - Provides information about selected locations
 - Displays details like open status, operating hours, and distance
 - Utilizes `@turf/turf` for distance calculations
-- Not fully implmented in its current state, but functional.
+- Not fully implemented in its current state, but functional.
 
 ### Login Component
 
@@ -104,9 +105,17 @@ Bar Jumper is built as a modular structure with the following main components:
 
 [Map.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/map.js)
 
-- Handles the map initilization and rendering with Mapbox
+- Handles the map initialization and rendering with Mapbox
 - Manages location markers and interactive map features
 - Provides custom layers and controls for improved functionality
+
+### Rankings.js
+
+[Rankings.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Rankings.js)
+
+- Allows users to see the best rated locations in their area
+- React component that displays a list of locations with their ratings, indicated by stars
+- Not fully implemented in its current state, but functional
 
 ### Sidebar Component
 
@@ -115,7 +124,7 @@ Bar Jumper is built as a modular structure with the following main components:
 - Displays available page navigation for other features
 - Uses React state to control visibility and content
 - Supports dynamic content based on user interaction
-- Not fully implmented in its current state, but functional.
+- Not fully implemented in its current state, but functional.
 
 ### User Context
 
@@ -145,7 +154,7 @@ Bar Jumper is built as a modular structure with the following main components:
    - Check console for warnings and errors
 
 2. **How do I add a new bar location?**
-    - It's reccomended to use googles cloud console to modify firebase, as it provides more options that speed up this process.
+    - It's recommended to use googles cloud console to modify firebase, as it provides more options that speed up this process.
    - Navigate to the locations collection inside the bar-jumper database
    - Select the latest location document (ex. 'location6').
    - Click the 'document actions' button next to the document name, and click "Add similar document".
