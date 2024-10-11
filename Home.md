@@ -18,8 +18,6 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
 - [API Reference](#api-reference)
-- [Development Guidelines](#development-guidelines)
-- [Contributing](#contributing)
 - [FAQ](#faq)
 - [Additional Resources](#additional-resources)
 
