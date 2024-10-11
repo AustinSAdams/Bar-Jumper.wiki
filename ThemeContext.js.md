@@ -1,4 +1,4 @@
-# ThemeConext Documentation
+# ThemeContext Documentation
 ## Overview
 The ThemeContext component provides a React context for managing and theme data across the application. It uses createContext to create a context for theme information, and the ThemeProvider component applies current theme settings to any child component.
 ***
