@@ -24,7 +24,7 @@ Two 'useEffect` hooks are used in this component
 ***
 ## Usage
 The ThemeProvider component wrap any part of the application displaying the site webpage theme
-## Example
+### Example
 To use themeContext in a component
 
 ```jsk
