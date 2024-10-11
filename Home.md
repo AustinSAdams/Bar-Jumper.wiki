@@ -69,7 +69,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Firebase Configuration
 
-[Firebase Configuration Documentation](firebaseConfigDOCS.md)
+[Firebase Configuration Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Firebase-Config.)
 
 - Setting up Firebase credentials and environment
 - Configuring Firestore for data storage
@@ -77,7 +77,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Header Component
 
-[Header Component Documentation](headerDOCS.md)
+[Header Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Header.js)
 
 - Displays header container with app name in center
 - Handles user login/logout state
@@ -85,7 +85,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Location Popup
 
-[Location Popup Documentation](locationPopup.md)
+[Location Popup Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/locationPopup.js)
 
 - Provides information about selected locations
 - Displays details like open status, operating hours, and distance
@@ -94,7 +94,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Login Component
 
-[Login Component Documentation](loginComponentDOCS.md)
+[Login Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Login.js)
 
 - User authentication flow with Firebase.
 - Error handling for login failures.
@@ -102,7 +102,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Map.js
 
-[Map.js Documentation](map-js-documentation.md)
+[Map.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/map.js)
 
 - Handles the map initilization and rendering with Mapbox
 - Manages location markers and interactive map features
@@ -110,7 +110,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### Sidebar Component
 
-[Sidebar Component Documentation](sidebarDOCS.md)
+[Sidebar Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Sidebar.js)
 
 - Displays available page navigation for other features
 - Uses React state to control visibility and content
@@ -119,7 +119,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ### User Context
 
-[User Context Documentation](userContextDOCs.md)
+[User Context Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/UsersContext.js)
 
 - Provides a global state for managing user data
 - Uses React Context API for sharing state across components
