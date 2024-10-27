@@ -1,96 +1,99 @@
-# Login Component Documentation
+# Login Component
 
-## Overview
-The `Login` component is a modal-style login form that allows users to enter their username and password. 
-It includes error handling for empty input fields and basic structure for additional actions like "Signup" and "Forgot Password." 
-The component uses `SHA-256` hashing for password security before submission.
+The `Login` component provides a user interface for logging in to the Bar Jumper application. It includes functionality for user authentication, error handling, and password visibility toggling.
 
----
+## Imports
 
-## Component Structure
+```javascript
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { loginWithCredentials, CustomError } from '../api/firebase/firebase';
+import { X, CircleUser } from 'lucide-react';
+import './Login.css';
+```
 
-### Props
-- **onClose (function)**: A function to close the login modal when the close button is clicked.
+## Props
 
-### State Variables
-- **isLoginError (boolean)**: Tracks whether the login submission has empty fields, displaying an error message if needed.
+- **onClose**: Function to close the login overlay.
+- **onSignupClick**: Function to switch to the signup overlay.
 
----
+## State Variables
+
+- **isLoginError**: String state to hold error messages related to login. Default is `''`.
+- **showPassword**: Boolean state to manage password visibility. Default is `false`.
 
 ## Functions
 
-### handleLogin (async function)
-Handles the login process by:
-1. Accessing the username and password input fields.
-2. Retrieving the values of these inputs.
-3. Hashing the password using the `hash` function.
-4. Checking for empty fields and setting the `isLoginError` state accordingly.
-   
-> **Note:** The actual login validation logic is currently incomplete.
+- **hash(string)**: Hashes a given string using SHA-256 and returns the hash in hexadecimal format.
 
-### hash (async function)
-Hashes a given string (password) using the `SHA-256` algorithm and returns the hash as a hexadecimal string.
+  ```javascript
+  async function hash(string) {
+      const utf8 = new TextEncoder().encode(string);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', utf8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray
+        .map((bytes) => bytes.toString(16).padStart(2, '0'))
+        .join('');
+      return hashHex;
+  };
+  ```
 
-**Parameters**:  
-- `string (string)`: The string to be hashed.
+- **handleLogin**: Handles the login logic when the login button is clicked. It retrieves the email and password, validates input, and attempts to log in the user.
 
-### handleSignupClick (function)
-Placeholder for handling signup logic. Currently, this function does not contain logic.
+  ```javascript
+  const handleLogin = async () => {
+      let emailInput = document.querySelector('.login-textbox[placeholder="EMAIL"]');
+      let passwordInput = document.querySelector('.login-textbox[placeholder="PASSWORD"]');
+      
+      const email = emailInput.value;
+      const password = await hash(passwordInput.value);
+      
+      if (email == '' || password == '') {
+          setIsLoginError('Please fill in all fields.');
+          return;
+      }
+      setIsLoginError('');
+      try {
+          await loginWithCredentials(email, password);
+          emailInput.value = '';
+          passwordInput.value = '';
+          onClose();
+      } catch (err) {
+          if (err instanceof CustomError) {
+              setIsLoginError(err.message);
+          } else {
+              setIsLoginError("An unexpected error occurred.");
+          }
+      }
+  };
+  ```
 
-### handleForgotPasswordClick (function)
-Placeholder for handling password recovery logic. Currently, this function does not contain logic.
+- **handleForgotPasswordClick**: Placeholder function for "Forgot Password" button logic.
 
----
+  ```javascript
+  const handleForgotPasswordClick = async () => {
+      // FINISH LOGIC
+  };
+  ```
 
-## JSX Structure
+- **dismissPopup(e)**: Closes the login overlay when clicking outside the popup.
 
-### Main Container: `<div className="login">`
-Wraps all elements of the login modal, providing styling and structure for the login form.
+## Rendered JSX
 
-1. **Close Button**:
-   - `<button className="close-login-button" onClick={onClose}>`
-     - Calls the `onClose` prop to close the login modal.
-     - Contains an SVG “X” icon for visual feedback.
+The component renders the login layout using a portal. The layout includes:
 
-2. **Login Content**:
-   - **User Icon**: 
-     - A placeholder user icon represented by an SVG circle and path inside a larger `<div className="login-content">` wrapper.
-   
-   - **Username & Password Inputs**:
-     - Two input fields for username and password with placeholders "USERNAME" and "PASSWORD."
-   
-   - **Login Button**:
-     - `<button className="login-button" onClick={() => {handleLogin()}}>Login</button>`
-     - Triggers the `handleLogin` function upon click.
+- A close button.
+- A user icon.
+- Input fields for email and password, with a toggle for password visibility.
+- An error message for login errors.
+- Buttons for login, signup, and forgot password actions.
 
-3. **Additional Actions**:
-   - **Signup Button**:
-     - `<button className="signup-button" onClick={() => {handleSignupClick}}>Signup</button>`
-     - Placeholder button for signup action. Calls `handleSignupClick` on click.
-   
-   - **Forgot Password Button**:
-     - `<button className="forgot-password-button" onClick={() => {handleForgotPasswordClick}}>Forgot Password</button>`
-     - Placeholder button for the "Forgot Password" action. Calls `handleForgotPasswordClick` on click.
+### Example Usage
 
----
+```javascript
+<Login onClose={handleClose} onSignupClick={handleSignup} />
+```
 
-## Usage
-The `Login` component can be added to any page where a login overlay is needed. 
-Control its visibility by passing an `onClose` function to hide the modal when needed.
+## Styles
 
-### Example
-To use the `Login` component:
-```jsx
-import Login from './Login';
-
-function App() {
-    const [loginIsShown, setLoginIsShown] = useState(false);
-
-    return (
-        <div>
-            <button onClick={() => setLoginIsShown(true)}>Open Login</button>
-            {loginIsShown && <Login onClose={() => setLoginIsShown(false)} />}
-            {/* Other components */}
-        </div>
-    );
-}
+Custom styles are applied via `Login.css`.
