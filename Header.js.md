@@ -1,72 +1,93 @@
-# Header Component Documentation
+# Header Component
 
-## Overview
-The `Header` component is a React functional component that serves as the top navigation bar for the application. 
-It includes a button to toggle a sidebar menu, a button to show a login overlay, and conditional rendering based on login status. 
-This component is intended to work with the `Sidebar` and `Login` components for enhanced functionality.
+The `Header` component serves as the navigation and authentication interface for the Bar Jumper application. It manages user authentication states and provides a dropdown menu for navigation options.
 
----
+## Imports
 
-## Component Structure
+```javascript
+import { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "../context/UserContext";
+import { logUserOut } from "../api/firebase/firebase";
+import Login from "./Login";
+import Signup from "./Signup";
+import './Header.css';
+```
 
-### Imports
-- **useState, useEffect (from `react`)**: Manages component state for toggling the sidebar, showing the login overlay, and tracking login status.
-- **Sidebar**: Custom component that displays a sidebar navigation menu.
-- **Login**: Custom component that shows a login overlay.
+## State Variables
 
-### State
-- **sidebarIsOpen (boolean)**: Tracks whether the sidebar menu is open.
-- **loginIsShown (boolean)**: Controls the visibility of the login overlay.
-- **isLoggedIn (boolean)**: Tracks the login status of the user.
+- **authView**: Determines which authentication overlay (login or signup) to display. Default is `"none"`.
+- **userIsLoggedIn**: Boolean state indicating if the user is logged in. Default is `false`.
+- **dropdownIsOpen**: Boolean state that tracks whether the dropdown menu is open. Default is `false`.
 
-### Functions
-- **toggleMenu**: Toggles the sidebar open/closed by inverting the `sidebarIsOpen` state.
-- **showLoginOverlay**: Sets `loginIsShown` to `true`, displaying the login overlay.
+## References
 
----
+- **router**: Next.js router for programmatic navigation.
+- **user**: User context object obtained from `UserContext`.
+- **dropdownRef**: Reference to the dropdown menu for detecting outside clicks.
 
-## JSX Structure
+## Dropdown Options
 
-### Main Container: `<header className="header">`
-The root element of the component, encapsulating all header content.
+```javascript
+const dropDownOptions = [
+  { label: "Home", className: "dropdown-item", onClick: () => {navigateTo("/")} },
+  { label: "Settings", className: "dropdown-item", onClick: () => {navigateTo("settings")} },
+  { label: "Logout", className: "dropdown-logout", onClick: () => {onLogoutClick()} },
+];
+```
 
-1. **Sidebar Toggle Button**:
-   - `<button className="header-left-button" onClick={toggleMenu}>`
-     - A button that toggles the sidebar when clicked.
-     - Contains an SVG icon styled as a hamburger menu.
+## Effects
 
-2. **App Branding**:
-   - `<div className="header-center-button">`
-     - Displays the application name ("Bar Jumper") as a button.
-     - Links back to the homepage.
+- **User Authentication Effect**: Monitors changes in the `user` state to update `userIsLoggedIn`.
 
-3. **Login/Username Display**:
-   - `<div className="header-right-button">`
-     - Conditionally renders the `username` if the user is logged in.
-     - Contains a button to show the login overlay, with an SVG icon depicting a user profile.
+```javascript
+useEffect(() => {
+  if (user !== null) {
+    setUserIsLoggedIn(true);
+  } else {
+    setUserIsLoggedIn(false);
+  }
+}, [user]);
+```
 
-4. **Conditional Sidebar and Login Rendering**:
-   - `{ sidebarIsOpen && <Sidebar isOpen={sidebarIsOpen} closeMenu={toggleMenu} /> }`
-     - Conditionally renders the `Sidebar` component when `sidebarIsOpen` is `true`. 
-     - Passes `toggleMenu` as a prop to close the sidebar.
-   
-   - `{ loginIsShown && <Login onClose={() => setLoginIsShown(false)} /> }`
-     - Conditionally renders the `Login` component when `loginIsShown` is `true`. 
-     - Passes a function to close the login overlay.
+- **Outside Click Effect**: Closes the dropdown when a click occurs outside of it.
 
----
+```javascript
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      setDropdownIsOpen(false);
+    }
+  };
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => document.removeEventListener("mousedown", handleClickOutside);
+}, []);
+```
 
-## Usage
-To include the `Header` component at the top of any page, ensuring a consistent navigation experience across the app:
+## Functions
 
-```jsx
-import Header from './Header';
+- **showLoginOverlay**: Displays the login overlay.
+- **showSignupOverlay**: Displays the signup overlay.
+- **hideAuthOverlay**: Hides the authentication overlay.
+- **toggleDropdown**: Toggles the visibility of the dropdown menu.
+- **onLogoutClick**: Logs the user out and updates the `userIsLoggedIn` state.
+- **navigateTo**: Navigates to the specified page and toggles the dropdown.
 
-export default function MyApp() {
-    return (
-        <div>
-            <Header />
-            {/* Other components */}
-        </div>
-    );
-}
+## Rendered JSX
+
+The component returns a header with the following structure:
+
+- A button for the app's title.
+- A user icon or username based on the login status.
+- A dropdown menu for navigation options if the user is logged in and the dropdown is open.
+- Conditional rendering for the login and signup overlays.
+
+### Example Usage
+
+```javascript
+<Header />
+```
+
+## Styles
+
+Custom styles are applied via `Header.css`.
