@@ -2,7 +2,7 @@
 
 Hello world!
 
-Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensive guide to help you understand, set up, and use the various components of the Bar Jumper project. Below you'll find a  layout to navigate through the documentation.
+Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensive guide to help you understand, set up, and use the various components of the Bar Jumper project. Below you'll find a layout to navigate through the documentation.
 
 ## Table of Contents
 
@@ -18,6 +18,12 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Rankings.js](#rankingsjs)
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
+  - [NavBar Component](#navbar-component)
+  - [Location List Component](#location-list-component)
+  - [Location Reviews Component](#location-reviews-component)
+  - [Favorite Button Component](#favorite-button-component)
+  - [Location Hours Bubble Component](#location-hours-bubble-component)
+  - [Location Image Gallery Component](#location-image-gallery-component)
 - [API Reference](#api-reference)
 - [FAQ](#faq)
 - [Additional Resources](#additional-resources)
@@ -26,7 +32,7 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
 
 ## Introduction
 
-Bar Jumper is a map-based web application designed to help users discover and navigate between various bar locations on a night out. It provides detailed information about bars, including, hours of operation, distance from you, etc. Future implementations will allow Users to chat with each other at locations, view other users at the bar, rank their favorite bars, and more. The app uses Firebase for user authentication and data management, Mapbox for map rendering, and React for the user interface.
+Bar Jumper is a map-based web application designed to help users discover and navigate between various bar locations on a night out. It provides detailed information about bars, including operating hours, distance from you, reviews, images, and more. Future implementations will allow users to chat with each other at locations, view other users at the bar, rank their favorite bars, and more. The app uses Firebase for user authentication and data management, Mapbox for map rendering, and React for the user interface.
 
 ## Getting Started
 
@@ -66,7 +72,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 ## Component Documentation
 
- Documentation glossary for individual components:
+Documentation glossary for individual components:
 
 ### Firebase Configuration
 
@@ -89,9 +95,9 @@ Bar Jumper is built as a modular structure with the following main components:
 [Location Popup Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/locationPopup.js)
 
 - Provides information about selected locations
-- Displays details like open status, operating hours, and distance
+- Displays details like open status, operating hours, distance, reviews, images, and more
 - Utilizes `@turf/turf` for distance calculations
-- Not fully implemented in its current state, but functional.
+- Fully implemented to support all interactions and data displays
 
 ### Login Component
 
@@ -113,7 +119,7 @@ Bar Jumper is built as a modular structure with the following main components:
 
 [Rankings.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Rankings.js)
 
-- Allows users to see the best rated locations in their area
+- Allows users to see the best-rated locations in their area
 - React component that displays a list of locations with their ratings, indicated by stars
 - Not fully implemented in its current state, but functional
 
@@ -124,7 +130,7 @@ Bar Jumper is built as a modular structure with the following main components:
 - Displays available page navigation for other features
 - Uses React state to control visibility and content
 - Supports dynamic content based on user interaction
-- Not fully implemented in its current state, but functional.
+- Not fully implemented in its current state, but functional
 
 ### User Context
 
@@ -133,6 +139,54 @@ Bar Jumper is built as a modular structure with the following main components:
 - Provides a global state for managing user data
 - Uses React Context API for sharing state across components
 - Includes methods for fetching user-related data from Firebase
+
+### NavBar Component
+
+[NavBar Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/NavBar.js)
+
+- Displays a navigation bar with links to different views and pages
+- Handles theme changes and highlights active items
+- Supports dynamic navigation based on user interaction
+
+### Location List Component
+
+[Location List Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/LocationList.js)
+
+- Displays a searchable list of available bar locations
+- Provides user-friendly interactions for selecting and viewing locations
+- Includes a star rating feature using the `renderStars` utility function
+
+### Location Reviews Component
+
+[Location Reviews Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/LocationReviews.js)
+
+- Allows users to read and add reviews for specific bar locations
+- Integrates with Firebase to store and fetch review data
+- Displays reviews with usernames, timestamps, and star ratings
+
+### Favorite Button Component
+
+[Favorite Button Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/FavoriteButton.js)
+
+- Allows users to favorite or unfavorite a specific location
+- Shows the count of favorites and indicates whether the user has favorited the location
+- Interacts with Firebase to fetch and update favorite data for locations
+
+### Location Hours Bubble Component
+
+[Location Hours Bubble Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/LocationHoursBubble.js)
+
+- Displays the operating hours for a selected location
+- Indicates the open/closed status based on the current day and time
+- Allows users to expand the view to see a full weekly schedule
+
+### Location Image Gallery Component
+
+[Location Image Gallery Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/LocationImageGallery.js)
+
+- Displays a scrollable image gallery for a selected location
+- Allows authenticated users to upload images to the gallery
+- Interacts with Firebase to upload, store, and fetch image data
 
 ## API Reference
 
@@ -146,7 +200,6 @@ Bar Jumper is built as a modular structure with the following main components:
 - Data storage for user information and bar details
 - Supports real-time updates and querying of documents
 
-
 ## FAQ
 
 1. **Why is the map not loading?**
@@ -154,16 +207,16 @@ Bar Jumper is built as a modular structure with the following main components:
    - Check console for warnings and errors
 
 2. **How do I add a new bar location?**
-    - It's recommended to use googles cloud console to modify firebase, as it provides more options that speed up this process.
-   - Navigate to the locations collection inside the bar-jumper database
-   - Select the latest location document (ex. 'location6').
+    - It's recommended to use Google's cloud console to modify Firebase, as it provides more options that speed up this process.
+   - Navigate to the locations collection inside the bar-jumper database.
+   - Select the latest location document (e.g., 'location6').
    - Click the 'document actions' button next to the document name, and click "Add similar document".
-   - Make sure to replace ALL the duplicated document with the new locations information.
+   - Make sure to replace ALL the duplicated document data with the new location's information.
 
 3. **How can I customize the map style?**
     - Create a custom style in Mapbox Studio and obtain the style URL. They have plenty of documentation on the studio editor.
-    - Update the mapStyle state in the map.js file with your new style URL `setMapStyle()` .
-    - If you want to add the style to be toggleable between others, add the new style URL to the existing style toggle logic `toggleMapStyle()` .
+    - Update the `mapStyle` state in the `map.js` file with your new style URL using `setMapStyle()`.
+    - If you want to add the style to be toggleable between others, add the new style URL to the existing style toggle logic using `toggleMapStyle()`.
 
 ## Additional Resources
 
@@ -172,6 +225,3 @@ Bar Jumper is built as a modular structure with the following main components:
 - [Firebase Documentation](https://firebase.google.com/docs/)
 
 ---
-
-_This documentation is updated regularly to reflect new features and changes to the Bar Jumper project._
-
