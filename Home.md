@@ -16,7 +16,6 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Login Component](#login-component)
   - [Map.js](#mapjs)
   - [Rankings.js](#rankingsjs)
-  - [Chat.js](#chatjs)
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
   - [NavBar Component](#navbar-component)
@@ -25,6 +24,11 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Favorite Button Component](#favorite-button-component)
   - [Location Hours Bubble Component](#location-hours-bubble-component)
   - [Location Image Gallery Component](#location-image-gallery-component)
+  - [Geofence Component](#geofence-component)
+  - [User Parties Component](#user-parties-component)
+  - [Profile Popup Component](#profile-popup-component)
+  - [Party Card Component](#party-card-component)
+  - [Location Parties Component](#location-parties-component)
 - [API Reference](#api-reference)
 - [FAQ](#faq)
 - [Additional Resources](#additional-resources)
@@ -188,6 +192,85 @@ Documentation glossary for individual components:
 - Displays a scrollable image gallery for a selected location
 - Allows authenticated users to upload images to the gallery
 - Interacts with Firebase to upload, store, and fetch image data
+
+### Geofence Component
+
+
+
+[Geofence Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Geofence.js)
+
+
+
+- Monitors user location and adds/removes user presence at specific locations
+
+- Uses `@turf/turf` for geospatial distance calculations
+
+- Updates Firestore with users' entry and exit data within geofences
+
+
+
+### User Parties Component
+
+
+
+[User Parties Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/UserParties.js)
+
+
+
+- Manages user-created parties, including creation, display, and deletion
+
+- Allows users to add friends, select locations, and set arrival details for each party
+
+- Stores party data in Firestore and displays parties using the `PartyCard` component
+
+
+
+### Profile Popup Component
+
+
+
+[Profile Popup Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/ProfilePopup.js)
+
+
+
+- Displays user profile information, friends list, and parties in a popup modal
+
+- Allows viewing and removing friends and checking their online status
+
+- Integrates with Firebase for real-time updates and user profile details
+
+
+
+### Party Card Component
+
+
+
+[Party Card Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/PartyCard.js)
+
+
+
+- Renders individual party details in a card format
+
+- Displays the party location, time, and list of invited friends
+
+- Includes a delete button to remove the party from Firestore
+
+
+
+### Location Parties Component
+
+
+
+[Location Parties Component Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/LocationParties.js)
+
+
+
+- Displays a list of scheduled parties for a specified location
+
+- Filters parties by location ID and renders them using `PartyCard` components
+
+- Shows a placeholder message if no parties are scheduled
+
 
 ## API Reference
 
