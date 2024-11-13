@@ -129,7 +129,7 @@ Documentation glossary for individual components:
 - React component that displays a list of locations with their ratings, indicated by stars
 - Not fully implemented in its current state, but functional
 
-### Chat.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Chat.js)
+### [Chat.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Chat.js)
 
 - Allows users to send messages to other users
 - Global, Private, and Group chatrooms are available
