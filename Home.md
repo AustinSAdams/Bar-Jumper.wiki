@@ -16,6 +16,7 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Login Component](#login-component)
   - [Map.js](#mapjs)
   - [Rankings.js](#rankingsjs)
+  - [Chat.js](#chatjs)
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
   - [NavBar Component](#navbar-component)
@@ -127,6 +128,12 @@ Documentation glossary for individual components:
 - Allows users to see the best-rated locations in their area
 - React component that displays a list of locations with their ratings, indicated by stars
 - Not fully implemented in its current state, but functional
+
+### Chat.js Documentation](https://github.com/AustinSAdams/Bar-Jumper/wiki/Chat.js)
+
+- Allows users to send messages to other users
+- Global, Private, and Group chatrooms are available
+- User must be signed in to send chats
 
 ### Sidebar Component
 
