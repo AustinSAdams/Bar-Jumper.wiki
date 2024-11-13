@@ -6,7 +6,7 @@
 - **React Imports**: `useState` and `useEffect` are imported from React to manage component state and side effects.
 - **Firebase Imports**: Firestore functions (`collection`, `getDocs`, `getDoc`, `addDoc`) are imported to retrieve and update data in the Firestore database.
 - **User Context**: `useUser` is imported from the user context to access the currently signed-in user's data.
-- **PartyCard Component**: A child component, `PartyCard`, is used to display individual party details within the party list. These are displayed on the included users ['Profile Popup'](https://github.com/IIITreyIII) and also shown on the locations ['LocationPopup'](https://github.com/AustinSAdams/Bar-Jumper/wiki/locationPopup.js).
+- **PartyCard Component**: A child component, `PartyCard`, is used to display individual party details within the party list. These are displayed on the included users ['Profile Popup'](https://github.com/AustinSAdams/Bar-Jumper/wiki/ProfilePopup.js) and also shown on the locations ['LocationPopup'](https://github.com/AustinSAdams/Bar-Jumper/wiki/locationPopup.js).
 - **CSS Styles**: `userParties.css` contains styles for this component.
 
 
