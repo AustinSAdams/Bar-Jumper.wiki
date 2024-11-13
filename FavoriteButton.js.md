@@ -96,3 +96,5 @@ const App = () => {
     <FavoriteButton locationId="123" />
   );
 };
+```
+- Made by: [Trey Ball](https://github.com/IIITreyIII)
