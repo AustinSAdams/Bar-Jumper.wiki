@@ -109,4 +109,4 @@ Each location object should have properties like `id`, `name`, `longitude`, `lat
 4. Implement a "directions" link to google/apple maps
 5. Add a filter system to show only bars meeting certain criteria (e.g., open now, type of bar).
 
-Trey Ball -- 10/11/24 -- Sprint 1 --
+- Made by: [Trey Ball](https://github.com/IIITreyIII) -- 10/11/24 -- Sprint 1 --
