@@ -47,3 +47,5 @@ The `LocationHoursBubble` component displays the operating hours for a specific 
     "Tuesday": { "open": "09:00", "close": "18:00" },
     ...
   }
+
+- Made by: [Trey Ball](https://github.com/IIITreyIII)
