@@ -16,6 +16,7 @@ Welcome to the Bar Jumper documentation wiki! This wiki serves as a comprehensiv
   - [Login Component](#login-component)
   - [Map.js](#mapjs)
   - [Rankings.js](#rankingsjs)
+  - [Chat.js](#chatjs)
   - [Sidebar Component](#sidebar-component)
   - [User Context](#user-context)
   - [NavBar Component](#navbar-component)
