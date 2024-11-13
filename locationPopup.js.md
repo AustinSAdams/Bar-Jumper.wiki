@@ -112,3 +112,4 @@ The content rendered inside the popup varies based on the `view` prop:
 3. **Improved Transitions**: Add smooth animations for transitioning between popup states.
 4. **UI Redesign**: Update the UI to accommodate new features and better present information.
 
+- Made by: [Trey Ball](https://github.com/IIITreyIII)
